@@ -6,8 +6,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, listFiles, pages, tags } from './helpers/html.js'
+import { attr, listFiles, pages, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const sameOrigin = (url) => /^\/(?![/\\])/.test(url) || url.startsWith('#')

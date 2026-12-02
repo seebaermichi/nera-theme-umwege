@@ -4,14 +4,13 @@
 // in the package.
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, countTags, listFiles, page, pages, tags } from './helpers/html.js'
+import { attr, countTags, listFiles, page, pages, tags } from '@nera-static/test-utils'
+import { ROOT, SEARCH_PAGES } from './variants.js'
 
 const builds = inject('builds')
 // The pages allowed a <script>: the fixture's search pages (en + de), which
 // the site (not the theme) gives plugin-search's client script through the
 // scripts-extra.pug seam. Exactly this one tag, with this src, is allowed.
-const SEARCH_PAGES = ['search.html', path.join('de', 'suche.html')]
 const searchScript = (name) => `<script src="${name === 'sub' ? '/sub' : ''}/_nera/search.js"></script>`
 const withoutAllowedScript = (name, file, html) => (SEARCH_PAGES.includes(file) ? html.replace(searchScript(name), '') : html)
 

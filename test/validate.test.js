@@ -5,8 +5,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT, SITE, loadYaml } from './helpers/site.js'
-import { countTags, pages } from './helpers/html.js'
+import { countTags, loadYaml, pages } from '@nera-static/test-utils'
+import { ROOT, SITE } from './variants.js'
 
 const builds = inject('builds')
 const json = (run) => JSON.parse(run.stdout)

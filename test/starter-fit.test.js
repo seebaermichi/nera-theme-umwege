@@ -10,8 +10,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, countTags, elementByClass, page, pages, stripTags, tags } from './helpers/html.js'
+import { attr, countTags, elementByClass, page, pages, stripTags, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const pub = builds.default.public

@@ -2,13 +2,14 @@
 // without `Views folder not found`, with one `HTML created:` line per page that
 // has a layout. Every other build the tests make is held to the same log rules.
 import path from 'node:path'
+import { stripVTControlCharacters } from 'node:util'
 import { describe, expect, inject, it } from 'vitest'
-import { SITE, frontmatter } from './helpers/site.js'
-import { listFiles } from './helpers/html.js'
+import { frontmatter, listFiles } from '@nera-static/test-utils'
+import { SITE } from './variants.js'
 
 const builds = inject('builds')
 // core colours its success lines; strip the ANSI codes before reading the log
-const logOf = ({ build }) => `${build.stdout}\n${build.stderr}`.replace(/\x1b\[[0-9;]*m/g, '')
+const logOf = ({ build }) => stripVTControlCharacters(`${build.stdout}\n${build.stderr}`)
 
 describe('Builds clean', () => {
     it('exits 0', () => {

@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
-import { PLUGINS, ROOT, SITE } from './helpers/site.js'
-import { PLUGIN_CLASSES } from './helpers/contract.js'
+import { PLUGINS, PLUGIN_CLASSES } from './contract.js'
+import { ROOT, SITE } from './variants.js'
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
 

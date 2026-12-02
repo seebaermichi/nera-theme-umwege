@@ -6,8 +6,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { attr, countTags, elementByClass, page, pages, tags } from './helpers/html.js'
-import { ROOT } from './helpers/site.js'
+import { attr, countTags, elementByClass, page, pages, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const scriptSrcs = (html) => tags(html, 'script').map((attrs) => attr(attrs, 'src'))

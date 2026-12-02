@@ -94,9 +94,7 @@
         },
         "skip": {
             "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --umwege-*",
-            "nera/test-helpers": "temporary: a later commit moves the tests onto @nera-static/test-utils",
-            "@stylistic/max-len": "temporary: a later commit rewrites the long test lines",
-            "no-control-regex": "temporary: a later commit drops the ANSI stripping in test/build.test.js"
+            "@stylistic/max-len": "temporary: a later commit rewrites the long test lines"
         }
     }
 }

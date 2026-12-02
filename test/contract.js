@@ -1,4 +1,7 @@
-// The theme's contract as ROADMAP-themes.md states it (§S2, §S4, §S10–§S13), in one place for the tests.
+// The theme's contract: what a site may rely on, and the shared contract of
+// the four blog themes. Renaming or removing any of it is a breaking
+// release. The suite tests (contract, coupling, plugin-classes) and the
+// theme's own tests read it.
 
 export const VIEWS = [
     'layouts/layout.pug',
@@ -269,4 +272,57 @@ export const OTHER_HEADING_FONTS = {
     blog: 'system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif',
     stack: 'Bricolage Grotesque',
     ansitz: 'Instrument Serif',
+}
+
+// The plugin data a view must never read (it reaches a page through a seam
+// the site fills).
+export const PLUGIN_DATA = ['tagLinks', 'tagCloud', 'taggedPages', 'pagePagination', 'images', 'socialMediaLinks', 'feeds', 'nav']
+
+// The peers, in the order of PLUGIN_CLASSES.
+export const PLUGINS = Object.keys(PLUGIN_CLASSES)
+
+// Classes plugin-navigation builds at render time, matched by the source
+// that builds them.
+export const COMPUTED = {
+    nav: /navBlock = \(app\.nav && app\.nav\.navClass\) \|\| 'nav'/,
+    'nav--list': /`\$\{navBlock\}--list`/,
+    'nav__item': /`\$\{navBlock\}__item`/,
+    'nav__link': /`\$\{navBlock\}__link`/,
+    'nav__link--active': /'nav__link--active'/,
+    'nav__link--active-path': /'nav__link--active-path'/,
+}
+
+// The options of contractSuite (@nera-static/test-utils/theme).
+export const CONTRACT = {
+    views: VIEWS,
+    seams: SEAMS,
+    // tag-overview renders a plugin-free default list of the tag's posts
+    filledSeams: ['partials/tag-overview.pug'],
+    withdrawnSeams: WITHDRAWN_SEAMS,
+    pageTypes: PAGE_TYPES.map((type) => `pages/${type}.pug`),
+    blocks: BLOCKS,
+    helpers: HELPERS,
+    globals: ['themeUmwege'],
+    keys: THEME_KEYS,
+    tokens: TOKENS,
+    values: {
+        'label': 'Umwege',
+        'extra_css': [],
+        'footer_links': [],
+        'blog': { post_layouts: ['pages/post.pug'], home_posts: 7, featured_series: '', highlight_tag: '' },
+        'author': { name: '', bio: '', href: '' },
+        'tokens.color': TOKEN_DEFAULTS.color,
+        'tokens.size': TOKEN_DEFAULTS.size,
+        // every webfont token names the webfont first, then a system
+        // fallback; mono is a system stack, Umwege ships no mono file
+        'tokens.font.heading': /^'Fraunces', .*serif$/,
+        'tokens.font.body': /^'DM Sans', .*sans-serif$/,
+        'tokens.font.mono': /^ui-monospace, .*monospace$/,
+    },
+    tKeys: T_KEYS,
+    classes: PUBLIC_CLASSES,
+    // withdrawn classes, and those whose element Umwege does not render
+    absentClasses: [...WITHDRAWN_CLASSES, ...NOT_RENDERED],
+    pluginData: PLUGIN_DATA,
+    contentOutputOnly: true,
 }
