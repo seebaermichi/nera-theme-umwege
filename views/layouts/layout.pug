@@ -1,8 +1,9 @@
-//- The shell every page type extends (ROADMAP-themes §S2.2, §S2.3). Blocks:
-//- head, header, main, footer, scripts.
+//- The shell every page type extends. Blocks: head, header, main, footer,
+//- scripts. A site that overrides this one file reshells every page type at
+//- once; its own layout includes partials/helpers.pug first, as this one does.
 include ../partials/helpers.pug
 doctype html
-html(lang=meta.lang || app.lang || 'en')
+html(lang=pageLang({ meta }))
     head
         include ../partials/head.pug
         block head

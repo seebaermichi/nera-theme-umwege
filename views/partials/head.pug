@@ -1,4 +1,4 @@
-//- The <head> content (§S2.2). Ends with the feed-link and head-extra seams.
+//- The <head> content. Ends with the feed-link and head-extra seams.
 meta(charset='utf-8')
 meta(name='viewport' content='width=device-width, initial-scale=1')
 title= [...new Set([meta.title, app.name].filter(Boolean))].join(' – ')
@@ -8,7 +8,7 @@ if meta.robots || app.robots
     meta(name='robots' content=meta.robots || app.robots)
 link(rel='stylesheet' href='/css/theme.css')
 include tokens.pug
-each href in themeUmwege.extraCss()
+each href in neraTheme.extraCss()
     link(rel='stylesheet' href=href)
 include feed-link.pug
 include head-extra.pug

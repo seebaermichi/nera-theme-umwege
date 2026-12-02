@@ -15,7 +15,7 @@ const searchScript = (name) => `<script src="${name === 'sub' ? '/sub' : ''}/_ne
 const withoutAllowedScript = (name, file, html) => (SEARCH_PAGES.includes(file) ? html.replace(searchScript(name), '') : html)
 
 describe('Every built page', () => {
-    for (const name of ['default', 'overrides', 'noplugins', 'sub']) {
+    for (const name of ['default', 'overrides', 'noplugins', 'sub', 'lang']) {
         it(`${name}: has no <script> (but the search pages' one), one <h1>, one main#main, the skip link first`, () => {
             for (const { file, html } of pages(builds[name].public)) {
                 expect(countTags(withoutAllowedScript(name, file, html), 'script'), file).toBe(0)

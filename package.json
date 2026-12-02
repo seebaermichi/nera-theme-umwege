@@ -91,9 +91,6 @@
         "variants": {
             ".github/workflows/test.yml": "image-cache",
             ".github/workflows/publish.yml": "image-cache"
-        },
-        "skip": {
-            "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --umwege-*"
         }
     }
 }

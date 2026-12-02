@@ -160,15 +160,15 @@ describe('The search page in the Umwege look (theme.css)', () => {
 
     it('marks a match ink on sun, and ink on white on a row turned sun by hover (D7)', () => {
         const highlight = rule(css, '.search__highlight')
-        expect(highlight).toMatch(/background: var\(--sun\)/)
-        expect(highlight).toMatch(/color: var\(--text\)/)
-        expect(rule(css, '.search__results .search__item:hover')).toMatch(/background: var\(--sun\)/)
-        expect(rule(css, '.search__item:hover .search__highlight')).toMatch(/background: var\(--bg\)/)
+        expect(highlight).toMatch(/background: var\(--umwege-sun\)/)
+        expect(highlight).toMatch(/color: var\(--umwege-text\)/)
+        expect(rule(css, '.search__results .search__item:hover')).toMatch(/background: var\(--umwege-sun\)/)
+        expect(rule(css, '.search__item:hover .search__highlight')).toMatch(/background: var\(--umwege-bg\)/)
     })
 
     it('sets small text in ink on a row turned sun by hover (muted on sun is 4.3:1)', () => {
         for (const selector of ['.search__item:hover .search__description', '.post-archive__item:hover p span']) {
-            expect(rule(css, selector), selector).toMatch(/color: var\(--text\)/)
+            expect(rule(css, selector), selector).toMatch(/color: var\(--umwege-text\)/)
         }
     })
 
@@ -188,17 +188,17 @@ describe('The search page in the Umwege look (theme.css)', () => {
     it('makes the input a full-width field at least 44 px tall, on desktop and phone', () => {
         const input = rule(css.replace(phone, ''), '.search__input')
         expect(input).toMatch(/width: 100%/)
-        expect(input).toMatch(/border: 2px solid var\(--accent\)/)
+        expect(input).toMatch(/border: 2px solid var\(--umwege-accent\)/)
         expect(px(input, 'min-height')).toBeGreaterThanOrEqual(44)
         expect(px(rule(phone, '.search__input'), 'min-height')).toBeGreaterThanOrEqual(44)
-        expect(rule(css, '.search__input::placeholder')).toMatch(/color: var\(--muted\)/)
+        expect(rule(css, '.search__input::placeholder')).toMatch(/color: var\(--umwege-muted\)/)
     })
 
     it('draws the field\'s clear button as a petrol cross, without a url() (§S11.2)', () => {
         const cancel = rule(css, '.search__input::-webkit-search-cancel-button')
         expect(cancel).toMatch(/appearance: none/)
         expect(cancel.match(/linear-gradient\(-?45deg, /g)).toHaveLength(2)
-        expect(cancel.match(/var\(--accent\)/g)).toHaveLength(4)
+        expect(cancel.match(/var\(--umwege-accent\)/g)).toHaveLength(4)
         expect(cancel).not.toMatch(/url\(/)
     })
 

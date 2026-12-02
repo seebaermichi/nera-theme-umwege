@@ -1,4 +1,4 @@
-//- All posts (§S4.1, §S11.7, Umwege): header, body, one section per year
+//- All posts: header, body, one section per year
 //- (newest first) with the year's count; each row shows the picture
 //- (card-media seam), title, location and day and month; the tag-cloud seam
 //- at the end.
@@ -9,7 +9,7 @@ block main
     if String(content || '').trim()
         .page__body
             != content
-    each group in themeUmwege.postsByYear(pageLang({ meta }))
+    each group in neraTheme.postsByYear(pageLang({ meta }))
         section.post-archive__year
             h2
                 | #{group.year}
@@ -24,5 +24,5 @@ block main
                             a(href=item.meta.href)= item.meta.title
                             if item.meta.location
                                 span= item.meta.location
-                        time(datetime=isoDate(item.meta.createdAt))= themeUmwege.dayMonth(item.meta.createdAt, pageLang(item))
+                        time(datetime=isoDate(item.meta.createdAt))= neraTheme.dayMonth(item.meta.createdAt, pageLang(item))
     include ../partials/tag-cloud.pug

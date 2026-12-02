@@ -1,4 +1,4 @@
-//- One post in a list (§S4.1a, §S11.5, Umwege). In scope: `item` (the post,
+//- One post in a list. In scope: `item` (the post,
 //- { content, meta }), `position` (its place in the list) and `featured`
 //- (true for the first, wide card on the home). A post with a frontmatter
 //- `image` shows it through the card-media seam with its `location` as a
@@ -22,7 +22,7 @@ li.post-list__item
                 a.post-card__link(href=item.meta.href)= item.meta.title
             if item.meta.description
                 p.post-card__excerpt= item.meta.description
-            if themeUmwege.facts(item).length
+            if neraTheme.facts(item).length
                 ul.post-card__facts
-                    each fact in themeUmwege.facts(item).slice(0, 3)
+                    each fact in neraTheme.facts(item).slice(0, 3)
                         li= fact.value

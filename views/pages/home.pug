@@ -1,4 +1,4 @@
-//- The front page (ROADMAP-themes §S11.7, Umwege): the hero on the petrol
+//- The front page: the hero on the petrol
 //- band (title and lead left, the pictures of the three newest posts with a
 //- picture as tilted prints right, captioned with their `location`); the
 //- newest post as the boarding pass that overlaps the hero's lower edge;
@@ -14,17 +14,17 @@ block main
                 h1.home-hero__title= meta.title || app.name
                 if meta.lead
                     p.home-hero__lead= meta.lead
-            if themeUmwege.heroPrints(pageLang({ meta })).length
+            if neraTheme.heroPrints(pageLang({ meta })).length
                 .home-hero__aside
-                    each item in themeUmwege.heroPrints(pageLang({ meta }))
+                    each item in neraTheme.heroPrints(pageLang({ meta }))
                         a(href=item.meta.href)
                             include ../partials/card-media.pug
                             if item.meta.location
                                 span= item.meta.location
                             else
                                 span= item.meta.title
-    if themeUmwege.passPost(pageLang({ meta }))
-        - const item = themeUmwege.passPost(pageLang({ meta }))
+    if neraTheme.passPost(pageLang({ meta }))
+        - const item = neraTheme.passPost(pageLang({ meta }))
         section.home-pass(aria-label=t('Latest post'))
             article
                 div
@@ -34,9 +34,9 @@ block main
                             time(datetime=isoDate(item.meta.createdAt))= formatDate(item.meta.createdAt, pageLang(item))
                     h2
                         a(href=item.meta.href)= item.meta.title
-                    if themeUmwege.facts(item).length
+                    if neraTheme.facts(item).length
                         dl.home-pass__facts
-                            each fact in themeUmwege.facts(item)
+                            each fact in neraTheme.facts(item)
                                 div
                                     dt= fact.label
                                     dd= fact.value
@@ -45,17 +45,17 @@ block main
                         div
                             include ../partials/card-media.pug
                     a.button.button--primary(href=item.meta.href)= t('Read more')
-    if themeUmwege.homePosts(pageLang({ meta })).length
+    if neraTheme.homePosts(pageLang({ meta })).length
         section.post-list
             h2.post-list__title= t('Recent posts')
             if meta.archive_href
                 a.post-list__more(href=meta.archive_href)= t('All posts')
             ol.post-list__items
-                each item, index in themeUmwege.homePosts(pageLang({ meta }))
+                each item, index in neraTheme.homePosts(pageLang({ meta }))
                     - const position = index
                     - const featured = index === 0
                     include ../partials/post-card.pug
-    //- No class of its own (§S12 has none): theme.css draws the sand band
+    //- No class of its own: theme.css draws the sand band
     //- with section:has(> .tag-cloud) and hides the heading when the seam
     //- renders nothing.
     section

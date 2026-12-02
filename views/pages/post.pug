@@ -1,4 +1,4 @@
-//- One post (§S4.1, §S11.7, Umwege): the header on the petrol band (the
+//- One post: the header on the petrol band (the
 //- series line; a kicker with the `location` chip and the author line with
 //- published and updated; the title; the lead), the post-media seam as a
 //- cover that overlaps the band's lower edge, the post's `facts` as four
@@ -10,7 +10,7 @@ extends ../layouts/layout.pug
 block main
     article.post
         header.post__header
-            if meta.series && themeUmwege.seriesParts(meta.series, pageLang({ meta })).length
+            if meta.series && neraTheme.seriesParts(meta.series, pageLang({ meta })).length
                 p.post__series
                     | #{t('Series')}: #{meta.series}
                     if meta.series_part !== undefined && meta.series_part !== null && meta.series_part !== ''
@@ -23,10 +23,10 @@ block main
                             circle(cx='12' cy='9.5' r='2.4')
                         | #{meta.location}
                 p.post__meta
-                    if meta.author || themeUmwege.author(pageLang({ meta })).name
+                    if meta.author || neraTheme.author(pageLang({ meta })).name
                         span.post-author
-                            span.post-author__mark(aria-hidden='true')= themeUmwege.initials(meta.author || themeUmwege.author(pageLang({ meta })).name)
-                            span.post__author.post-author__name= meta.author || themeUmwege.author(pageLang({ meta })).name
+                            span.post-author__mark(aria-hidden='true')= neraTheme.initials(meta.author || neraTheme.author(pageLang({ meta })).name)
+                            span.post__author.post-author__name= meta.author || neraTheme.author(pageLang({ meta })).name
                     if isoDate(meta.createdAt)
                         span
                             | #{t('Published')}#{' '}
@@ -41,9 +41,9 @@ block main
         if meta.image
             .post__media
                 include ../partials/post-media.pug
-        if themeUmwege.facts({ meta }).length
+        if neraTheme.facts({ meta }).length
             dl.post-facts
-                each fact in themeUmwege.facts({ meta })
+                each fact in neraTheme.facts({ meta })
                     .post-facts__item
                         dt.post-facts__label= fact.label
                         dd.post-facts__value= fact.value
@@ -52,11 +52,11 @@ block main
         footer.post__footer
             .post__tags
                 include ../partials/post-tags.pug
-            if meta.series && themeUmwege.seriesParts(meta.series, pageLang({ meta })).length
+            if meta.series && neraTheme.seriesParts(meta.series, pageLang({ meta })).length
                 nav.post-series(aria-label=t('Series'))
                     h2.post-series__title= meta.series
                     ol.post-series__list
-                        each part, index in themeUmwege.seriesParts(meta.series, pageLang({ meta }))
+                        each part, index in neraTheme.seriesParts(meta.series, pageLang({ meta }))
                             if part.meta.href === meta.href
                                 li.post-series__item.post-series__item--current
                                     span= String(index + 1).padStart(2, '0')
