@@ -1835,6 +1835,19 @@ a[target='_blank']::after {
     display: none;
 }
 
+/* plugin-search's "no results" message, after the (then empty, hidden)
+   list: muted text on the page background, a pair the contrast defaults
+   pin. No display here, so the client's hidden attribute stays in charge;
+   while there are hits it is also empty, and takes no space. */
+.search__empty {
+    margin: 28px 0 0;
+    color: var(--umwege-muted);
+}
+
+.search__empty:empty {
+    display: none;
+}
+
 .search__results .search__item {
     position: relative;
     padding: 20px 26px;

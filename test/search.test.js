@@ -33,6 +33,7 @@ describe('Search page', () => {
         expect(attr(input, 'aria-label')).toBe('Search')
         expect(attr(input, 'data-search-index')).toBe('/search-index.json')
         expect(attr(input, 'data-results')).toBe('[data-search__results]')
+        expect(attr(input, 'data-search-empty')).toBe('No results')
         expect(body).toMatch(/<ul class="search__results" data-search__results><\/ul>/)
     })
 
@@ -91,6 +92,7 @@ describe('German search page', () => {
         const input = searchInput(elementByClass(html, 'div', 'page__body'))
         expect(attr(input, 'aria-label')).toBe('Suche')
         expect(attr(input, 'placeholder')).toBe('Reisen durchsuchen …')
+        expect(attr(input, 'data-search-empty')).toBe('Keine Treffer')
         expect(scriptSrcs(html)).toEqual(['/_nera/search.js'])
     })
 
@@ -156,6 +158,12 @@ describe('The search page in the Umwege look (theme.css)', () => {
 
     it('hides the results list while it is empty: no query, or no hit (D5)', () => {
         expect(rule(css, '.search__results:empty')).toMatch(/display: none/)
+    })
+
+    it('sets the "no results" message in muted text, taking no room while empty', () => {
+        expect(rule(css, '.search__empty')).toMatch(/color: var\(--umwege-muted\)/)
+        expect(rule(css, '.search__empty')).not.toMatch(/display/)
+        expect(rule(css, '.search__empty:empty')).toMatch(/display: none/)
     })
 
     it('marks a match ink on sun, and ink on white on a row turned sun by hover (D7)', () => {
