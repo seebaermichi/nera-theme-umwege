@@ -12,7 +12,7 @@ const builds = inject('builds')
 // the site (not the theme) gives plugin-search's client script through the
 // scripts-extra.pug seam. Exactly this one tag, with this src, is allowed.
 const SEARCH_PAGES = ['search.html', path.join('de', 'suche.html')]
-const searchScript = (name) => `<script src="${name === 'sub' ? '/sub' : ''}/js/search.js"></script>`
+const searchScript = (name) => `<script src="${name === 'sub' ? '/sub' : ''}/_nera/search.js"></script>`
 const withoutAllowedScript = (name, file, html) => (SEARCH_PAGES.includes(file) ? html.replace(searchScript(name), '') : html)
 
 describe('Every built page', () => {

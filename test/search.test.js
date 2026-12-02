@@ -37,12 +37,12 @@ describe('Search page', () => {
     })
 
     it('loads plugin-search\'s script once, after main, at the end of <body>', () => {
-        expect(scriptSrcs(html)).toEqual(['/js/search.js'])
+        expect(scriptSrcs(html)).toEqual(['/_nera/search.js'])
         const main = html.indexOf('</main>')
-        const script = html.indexOf('<script src="/js/search.js"></script>')
+        const script = html.indexOf('<script src="/_nera/search.js"></script>')
         expect(script).toBeGreaterThan(main)
-        expect(html.slice(script)).toMatch(/^<script src="\/js\/search\.js"><\/script>\s*<\/body>/)
-        expect(fs.existsSync(path.join(builds.default.public, 'js', 'search.js'))).toBe(true)
+        expect(html.slice(script)).toMatch(/^<script src="\/_nera\/search\.js"><\/script>\s*<\/body>/)
+        expect(fs.existsSync(path.join(builds.default.public, '_nera', 'search.js'))).toBe(true)
     })
 
     it('writes the English index, without the German posts (group_by_lang)', () => {
@@ -68,14 +68,14 @@ describe('Search page', () => {
     it('prefixes the script and the index with base_path', () => {
         for (const [file, index] of [['search.html', '/sub/search-index.json'], [DE_PAGE, '/sub/search-index.de.json']]) {
             const sub = page(builds.sub.public, file)
-            expect(scriptSrcs(sub), file).toEqual(['/sub/js/search.js'])
+            expect(scriptSrcs(sub), file).toEqual(['/sub/_nera/search.js'])
             expect(attr(searchInput(sub), 'data-search-index'), file).toBe(index)
         }
     })
 
     it('does not exist without plugins (no page, no script, no index)', () => {
         const pub = builds.noplugins.public
-        for (const file of ['search.html', DE_PAGE, path.join('js', 'search.js'), 'search-index.json', 'search-index.de.json']) {
+        for (const file of ['search.html', DE_PAGE, path.join('_nera', 'search.js'), 'search-index.json', 'search-index.de.json']) {
             expect(fs.existsSync(path.join(pub, file)), file).toBe(false)
         }
     })
@@ -91,7 +91,7 @@ describe('German search page', () => {
         const input = searchInput(elementByClass(html, 'div', 'page__body'))
         expect(attr(input, 'aria-label')).toBe('Suche')
         expect(attr(input, 'placeholder')).toBe('Reisen durchsuchen …')
-        expect(scriptSrcs(html)).toEqual(['/js/search.js'])
+        expect(scriptSrcs(html)).toEqual(['/_nera/search.js'])
     })
 
     it('loads the German index (meta.searchIndexPath, not the default app.searchIndexPath)', () => {

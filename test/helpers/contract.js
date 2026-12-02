@@ -238,9 +238,9 @@ export const PLUGIN_CLASSES = {
         classes: ['nav', 'nav--list', 'nav__item', 'nav__link', 'nav__link--active', 'nav__link--active-path'],
     },
     // The search page's interface (views/search.pug) and the results its
-    // client script (views/search.js) writes into `ul.search__results`.
+    // client script (assets/search.js) writes into `ul.search__results`.
     '@nera-static/plugin-search': {
-        range: '^2.3.0',
+        range: '^3.0.0',
         classes: [
             'search__title',
             'search__input',
@@ -252,7 +252,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-social-media-links': {
-        range: '^2.3.0',
+        range: '^3.0.0',
         classes: [
             'social-media-links',
             'social-media-links__list',

@@ -10,3 +10,6 @@ fields:
 strip_html: true
 group_by_lang: true
 show_title: false
+# The client loads through the theme's scripts-extra.pug seam, at the end of
+# <body>, not from the template.
+include_script: false
