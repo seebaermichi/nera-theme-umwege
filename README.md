@@ -191,19 +191,19 @@ open_in_new_tab: true
 
 ## Search
 
-With `@nera-static/plugin-search` 2.3 or later, a search page looks like the rest of the theme: the input as a framed pill at the measure, the results as the archive's sand rows (title in Fraunces, underneath the page's `description`, or for a page without one the snippet around the match, with the match in ink on sun). Before anyone types, and when nothing matches, the page shows the input alone. The theme only styles the plugin's classes; the script is the plugin's, and it loads on the search page only, so every other page stays free of JavaScript.
+With `@nera-static/plugin-search` 3.0 or later, a search page looks like the rest of the theme: the input as a framed pill at the measure, the results as the archive's sand rows (title in Fraunces, underneath the page's `description`, or for a page without one the snippet around the match, with the match in ink on sun). Before anyone types, the page shows the input alone; when nothing matches, the plugin's "no results" message appears under it in muted text. The theme only styles the plugin's classes; the script is the plugin's (`/_nera/search.js`, where every build puts it), and it loads on the search page only, so every other page stays free of JavaScript.
 
 ```bash
 npm install @nera-static/plugin-search
-npx nera-search     # theme/views/vendor/plugin-search/search.pug and theme/assets/js/search.js
+npx nera-search     # publishes theme/views/vendor/plugin-search/search.pug; every build ships the script to /_nera/search.js
 ```
 
-The published template ends with `script(src="/js/search.js")`, which would put the script inside `<main>`. Delete that last line from `theme/views/vendor/plugin-search/search.pug`; the `scripts-extra` seam loads it at the end of `<body>` instead:
+The published template ends with the script tag, which would put the script inside `<main>`. Turn it off with `include_script: false` in `config/search.yaml` (below); the `scripts-extra` seam loads it at the end of `<body>` instead:
 
 ```pug
 //- theme/views/partials/scripts-extra.pug — plugin-search's script, on the search page only
 if meta.layout === 'pages/search.pug'
-    script(src='/js/search.js')
+    script(src='/_nera/search.js')
 ```
 
 A page type of your own, so the search page reads like a standard page (the page header brings its one `<h1>`):
@@ -220,7 +220,8 @@ block main
 ```
 
 ```yaml
-# config/search.yaml — one index per language; the page header replaces the plugin's heading
+# config/search.yaml — one index per language; the page header replaces the plugin's heading;
+# the scripts-extra seam loads the script
 fields:
     - title
     - description
@@ -229,6 +230,7 @@ fields:
 strip_html: true
 group_by_lang: true
 show_title: false
+include_script: false
 ```
 
 One page per language, with the same `slug`, so the language switch pairs them:
@@ -254,13 +256,14 @@ elements:
           name: Suche
 ```
 
-Translate the plugin's texts per language in `config/app.yaml` (`search_label` names the input, `search_placeholder` is its hint):
+Translate the plugin's texts per language in `config/app.yaml` (`search_label` names the input, `search_placeholder` is its hint, `search_no_results` the message when nothing matches):
 
 ```yaml
 translations:
     de:
         search_label: Suche
         search_placeholder: Reisen durchsuchen …
+        search_no_results: Keine Treffer
 ```
 
 The plugin writes its index into your source assets on every build; keep it out of git with `theme/assets/search-index*.json` in your `.gitignore`.
@@ -431,7 +434,9 @@ The language switch appears when `translations` has two or more languages and an
 
 The layout defines the blocks `head`, `header`, `main`, `footer` and `scripts`. The views and partials, all part of the contract: `layouts/layout.pug`; `partials/head.pug`, `tokens.pug`, `helpers.pug`, `header.pug`, `lang-switch.pug`, `footer.pug`, `scripts.pug`, `page-header.pug`, `post-card.pug` (one post in a list; `item`, `position` and `featured` in scope), `home-highlight.pug`, `home-series.pug` (empty in Umwege) and `home-about.pug`; the seams above; the five page types.
 
-`partials/helpers.pug` defines `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. A layout of your own includes it first. It also defines `themeUmwege`, an object the theme's own views use internally; it is not part of the contract.
+`partials/helpers.pug` defines `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. `pageLang(page)` is the page's `lang`, else the site's, else `en`, each trimmed. A layout of your own includes it first. It also defines `neraTheme`, the object every Nera theme keeps its internal helpers in; it is not part of the contract.
+
+`theme.css` reads each token once into a custom property of its own, `--umwege-*` (`--umwege-accent`, `--umwege-sun`, `--umwege-gutter`, …). These are internal, not part of the contract: change a colour, font or size through its token in `config/theme.yaml`, which sets the `--theme-*` property.
 
 The home's "Tags" section has no class of its own: the theme draws its sand band with `.site-main > section:has(> .tag-cloud)` and hides it when the `tag-cloud` seam renders nothing.
 
@@ -452,8 +457,8 @@ The plugin classes the theme styles, all optional peer dependencies:
 | `@nera-static/plugin-page-pagination` | `^2.4.0` | `page-pagination`, `page-pagination__link`, `page-pagination__link--previous`, `page-pagination__link--next` |
 | `@nera-static/plugin-images` | `^1.0.3` | `nera-image`, `nera-image__caption` |
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav` |
-| `@nera-static/plugin-search` | `^2.3.0` | `search__title`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight` |
-| `@nera-static/plugin-social-media-links` | `^2.3.0` | `social-media-links` and its elements — only inside `.site-footer` |
+| `@nera-static/plugin-search` | `^3.0.0` | `search__title`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` (see [Search](#search)) |
+| `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links` and its elements — only inside `.site-footer` |
 
 ## What your site must do
 
@@ -492,7 +497,7 @@ The theme follows semantic versioning over its contract: view, partial, seam and
 ```bash
 npm ci
 npm run lint
-npx vitest run     # builds the fixture site in temporary copies and checks it
+npm test           # builds the fixture site in temporary copies and checks it (npm run test:watch watches)
 ```
 
 The first run encodes the fixture's photographs into `test/site/.nera-cache/` (about a minute); later runs reuse it. To look at the fixture site: `cd test/site && npx nera build && npx nera serve`.

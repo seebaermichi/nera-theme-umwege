@@ -2,6 +2,69 @@
 
 All notable changes to `@nera-static/theme-umwege` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [2.0.0] - 2026-12-02
+
+The theme on the conventions every Nera theme shares, and on the current majors of the plugins it styles. Its look, markup, public classes, tokens and `config/theme.yaml` keys are unchanged.
+
+### Changed
+
+-   **BREAKING**: the object that holds the theme's internal helpers is `neraTheme` (was `themeUmwege`), the name every Nera theme uses. It is not part of the contract, but a layout or partial your site copied from the theme and that calls `themeUmwege.…` fails the build until it says `neraTheme.…` (see Migration).
+-   **BREAKING**: the stylesheet's own custom properties carry the theme's prefix `--umwege-`: `--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--accent-text`, `--border`, `--focus`, `--sun`, `--coral`, `--sky`, `--font-body`, `--font-heading`, `--font-mono`, `--base`, `--measure`, `--width`, `--radius`, `--space`, `--band-soft`, `--blush`, `--ink-red`, `--ink-brown`, `--ink-blue`, `--shadow` and `--gutter` are now `--umwege-bg`, `--umwege-surface`, … `--umwege-gutter`. They are internal, but a site's `custom.css` that read or set one of them (for example `color: var(--sun)`) no longer reaches the theme's value until it uses the new name (see Migration). They can no longer collide with a site's own properties of the same name. The public `--theme-*` tokens are unchanged.
+-   **BREAKING**: the optional peers are `@nera-static/plugin-search` `^3.0.0` (was `^2.3.0`) and `@nera-static/plugin-social-media-links` `^3.0.0` (was `^2.3.0`). Their markup and classes are the same as before, so the theme styles them unchanged; a site still on an older major of one of them gets a peer conflict from npm until it updates that plugin.
+-   `pageLang(page)` trims the page's and the site's `lang` and falls back to `en`, and `<html lang>` is now `pageLang({ meta })`: the page's trimmed `lang`, else the site's, else `en`, as before for every site that sets a `lang`. A page in a site without any `lang` used to get `undefined` from `pageLang`; it now counts as English, and such a site sees it: the home's prints, boarding pass, cards and highlight list, the archive and the language switch count its pages as English; dates are formatted in English instead of the build machine's locale (`19. November 2026` becomes `November 19, 2026`, the archive's `19. Nov.` becomes `Nov 19`); the brand link points to the English home page (`/index.html`) instead of `/`; and the footer's legal links and the home's "Read more" link to the author now render where `footer_links` or `author.href` give a `{ en: … }` map (a plain path rendered before too).
+-   The default of `color.bg` is written `#fff` (was `#ffffff`), the same colour; the inline token rule shows the short form.
+-   The README's "Search" section follows plugin-search 3.0.0: `npx nera-search` publishes the template only, `include_script: false` in `config/search.yaml` drops the template's script tag, the `scripts-extra.pug` override loads `/_nera/search.js`, where every build puts the plugin's script, and `search_no_results` translates the "no results" message.
+-   `CHANGELOG.md` is in the package.
+-   Internal: `npm run lint` runs `nera-stan`, the tests use the theme suites of `@nera-static/test-utils`, and `npm test` runs the suite once (`npm run test:watch` watches). Two pairs of rules that repeated a selector (`body`, `.home-highlight`) are merged, with the same result. No published file names an internal spec section any more.
+
+### Added
+
+-   `theme.css` styles `search__empty`, the "no results" message `@nera-static/plugin-search`'s client shows when a query matches nothing: muted text (`color.muted` on `color.bg`, 6.3:1) under the input. It sets no `display`, so the client's `hidden` attribute stays in charge, and takes no space while it is empty. Its text is the template's `search_no_results` translation, `No results` without one.
+
+### Migration from v1.x
+
+1.  Search your site's `theme/views/` for the old name and rename it:
+
+    ```bash
+    grep -rn 'themeUmwege' theme/views
+    ```
+
+    ```pug
+    //- before
+    each href in themeUmwege.extraCss()
+    //- after
+    each href in neraTheme.extraCss()
+    ```
+
+    A site that only fills the seams and never copied a theme file has nothing to change.
+
+2.  Search your own CSS for the theme's old property names and add the prefix:
+
+    ```bash
+    grep -rnE -- '--(bg|surface|text|muted|accent|accent-text|border|focus|sun|coral|sky|font-body|font-heading|font-mono|base|measure|width|radius|space|band-soft|blush|ink-red|ink-brown|ink-blue|shadow|gutter)([^a-z0-9-]|$)' theme/assets
+    ```
+
+    It finds both a property your CSS reads and one it sets:
+
+    ```css
+    /* before */
+    :root { --sun: #ffd84d; }
+    .note { background: var(--sun); }
+    /* after */
+    :root { --umwege-sun: #ffd84d; }
+    .note { background: var(--umwege-sun); }
+    ```
+
+    Better still, read the public token (`var(--theme-color-sun)`), which no theme renames. To change a colour, font or size, set its token in `config/theme.yaml` as before.
+
+3.  Update the plugins the theme styles, if your site uses them, to the majors it now names, and follow each plugin's own migration:
+
+    ```bash
+    npm install @nera-static/plugin-search@^3.0.0 @nera-static/plugin-social-media-links@^3.0.0
+    ```
+
+    With plugin-search 3, delete `theme/assets/js/search.js`, republish the template (`npx nera-search` after deleting `theme/views/vendor/plugin-search/`), set `include_script: false` in `config/search.yaml` and load `/_nera/search.js` in your `scripts-extra.pug` instead of `/js/search.js` (the README's "Search" section shows the override). To translate the "no results" message, add `search_no_results` to your translations.
+
 ## [1.1.1] - 2026-11-26
 
 ### Fixed
