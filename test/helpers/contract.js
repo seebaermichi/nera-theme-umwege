@@ -52,7 +52,7 @@ export const TOKENS = {
 // §S13 defaults for Umwege, with its three added colour tokens.
 export const TOKEN_DEFAULTS = {
     color: {
-        bg: '#ffffff',
+        bg: '#fff',
         surface: '#f6ead4',
         text: '#17231f',
         muted: '#56635e',

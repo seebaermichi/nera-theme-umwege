@@ -6,8 +6,8 @@
 // photographs into its `.nera-cache` (cold: a minute and a half), which is
 // then copied back to test/site/.nera-cache (git-ignored, cached in CI), so
 // every other variant starts warm and the variants build in parallel.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { SITE, VARIANTS, buildVariant } from './helpers/site.js'
 
 let builds = {}

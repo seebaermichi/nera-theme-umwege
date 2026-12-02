@@ -1,8 +1,8 @@
 // §S7 "Contract present": every view, partial, seam and block of §S2, §S4 and
 // §S11, every token and key of §S2.5 / §S11.3, every public class of §S4.6 /
 // §S12 in views/, nothing withdrawn.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 import { BLOCKS, HELPERS, NOT_RENDERED, PAGE_TYPES, PUBLIC_CLASSES, SEAMS, T_KEYS, THEME_KEYS, TOKEN_DEFAULTS, TOKENS, VIEWS, WITHDRAWN_CLASSES, WITHDRAWN_SEAMS } from './helpers/contract.js'

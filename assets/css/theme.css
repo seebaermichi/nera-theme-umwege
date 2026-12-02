@@ -11,7 +11,7 @@
    @fontsource-variable/fraunces (weight and optical size) and
    @fontsource-variable/dm-sans (weight) 5.3.0. */
 @font-face {
-    font-family: 'Fraunces';
+    font-family: Fraunces;
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
@@ -20,7 +20,7 @@
 }
 
 @font-face {
-    font-family: 'Fraunces';
+    font-family: Fraunces;
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
@@ -29,7 +29,7 @@
 }
 
 @font-face {
-    font-family: 'Fraunces';
+    font-family: Fraunces;
     font-style: italic;
     font-display: swap;
     font-weight: 100 900;
@@ -38,7 +38,7 @@
 }
 
 @font-face {
-    font-family: 'Fraunces';
+    font-family: Fraunces;
     font-style: italic;
     font-display: swap;
     font-weight: 100 900;
@@ -67,7 +67,7 @@
 /* Every token read once, with its default (§S11.3), plus the few fixed
    colours of the look that are not tokens. */
 :root {
-    --bg: var(--theme-color-bg, #ffffff);
+    --bg: var(--theme-color-bg, #fff);
     --surface: var(--theme-color-surface, #f6ead4);
     --text: var(--theme-color-text, #17231f);
     --muted: var(--theme-color-muted, #56635e);
@@ -89,8 +89,10 @@
 
     /* cream a step below `accent_text`: leads on the petrol band */
     --band-soft: #e6dcc6;
+
     /* the fourth fact tile and the third tag card */
     --blush: #ffd9cd;
+
     /* the stamps' inks */
     --ink-red: #b23a1c;
     --ink-brown: #7a4b00;
@@ -116,12 +118,11 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
-}
 
-/* a page shorter than the window still ends with the footer at the
-   window's bottom: the body is a column at least as high as the window and
-   main takes the rest. Every band stretches to the full width, as before. */
-body {
+    /* a page shorter than the window still ends with the footer at the
+       window's bottom: the body is a column at least as high as the window
+       and main takes the rest. Every band stretches to the full width, as
+       before. */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -664,7 +665,7 @@ a[target='_blank']::after {
 
 .post__body blockquote a,
 .page__body blockquote a {
-    text-decoration-color: currentColor;
+    text-decoration-color: currentcolor;
 }
 
 /* a Markdown table: a sand header row, hairlines; cells wrap on a phone */
@@ -747,7 +748,7 @@ a[target='_blank']::after {
     display: flex;
     flex-direction: column;
     padding: 10px 10px 12px;
-    background: #ffffff;
+    background: #fff;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     color: var(--text);
     text-decoration: none;
@@ -1093,7 +1094,7 @@ a[target='_blank']::after {
     background: var(--surface);
 }
 
-.site-main > section:not([class]):not(:has(> .tag-cloud)) {
+.site-main > section:not([class], :has(> .tag-cloud)) {
     display: none;
 }
 
@@ -1120,9 +1121,9 @@ a[target='_blank']::after {
     width: 150px;
     height: 150px;
     padding: 12px;
-    border: 3px double currentColor;
+    border: 3px double currentcolor;
     border-radius: 50%;
-    outline: 2px dashed currentColor;
+    outline: 2px dashed currentcolor;
     outline-offset: 5px;
     color: var(--accent);
     font-family: var(--font-heading);
@@ -1173,16 +1174,13 @@ a[target='_blank']::after {
 /* ---------- home: the highlight list on a coral band ---------- */
 
 .home-highlight {
+    margin-top: 112px;
     background: var(--coral);
     color: var(--text);
 }
 
 .site-main > section:has(> .tag-cloud) + .home-highlight {
     margin-top: 0;
-}
-
-.home-highlight {
-    margin-top: 112px;
 }
 
 .home-highlight > div {

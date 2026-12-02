@@ -3,8 +3,8 @@
 // root-absolute, a fragment, or — the theme's fonts — relative, resolving to a
 // file the build wrote inside /fonts/; no http(s):// outside comments, no
 // @import; a foreign extra_css entry is not linked.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { attr, listFiles, pages, tags } from './helpers/html.js'

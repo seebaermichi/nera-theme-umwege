@@ -1,9 +1,9 @@
 // §S7 "Validates clean" and "Without plugins": `nera validate --json` and
 // `nera check --json` report `"ok": true` and `"results": []`, with every
 // rule of the validator on (test/site/config/validate.yaml).
-import fs from 'fs'
-import path from 'path'
-import { createRequire } from 'module'
+import fs from 'node:fs'
+import path from 'node:path'
+import { createRequire } from 'node:module'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT, SITE, loadYaml } from './helpers/site.js'
 import { countTags, pages } from './helpers/html.js'

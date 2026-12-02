@@ -33,7 +33,7 @@ jobs:
             - name: Run linter
               run: npm run lint
 
-            # plugin-images' variants of the fixture's photographs: a minute
+            # plugin-images' variants of the photographs: a minute
             # and a half cold, about a second warm.
             - name: Cache the fixture's image variants
               uses: actions/cache@v6

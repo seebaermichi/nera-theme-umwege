@@ -273,7 +273,7 @@ The theme's `config/theme.yaml` holds every key with a default. Your site's `con
 label: Umwege
 tokens:
     color:
-        bg: '#ffffff'            # page background
+        bg: '#fff'               # page background
         surface: '#f6ead4'       # sand: archive rows, chips, the stamps' band, picture frames before they load
         text: '#17231f'          # titles and text
         muted: '#56635e'         # descriptions, captions, counts

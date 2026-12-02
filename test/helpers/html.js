@@ -1,7 +1,7 @@
 // Small readers for the built output. The pages are core's beautified HTML,
 // so attribute-level regular expressions are enough; no HTML parser needed.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 
 // Every file under `dir` with one of `extensions`, as paths relative to `dir`.
 export function listFiles(dir, extensions) {

@@ -7,8 +7,8 @@
 // a post shows its tags, its series with the current part marked, its facts
 // and the prev/next of plugin-page-pagination; a post without a picture
 // renders no empty media element.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { attr, countTags, elementByClass, page, pages, stripTags, tags } from './helpers/html.js'

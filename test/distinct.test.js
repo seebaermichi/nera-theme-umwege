@@ -1,6 +1,6 @@
 // §S15 "Distinct" (replacing §S7's): the three blog themes'
 // `tokens.font.heading` defaults differ from each other and from theme-blog's.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 import { OTHER_HEADING_FONTS } from './helpers/contract.js'

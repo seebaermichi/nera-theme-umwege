@@ -42,7 +42,7 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            # plugin-images' variants of the fixture's photographs: minutes
+            # plugin-images' variants of the photographs: minutes
             # cold, about a second warm (the key of test.yml).
             - name: Cache the fixture's image variants
               uses: actions/cache@v6

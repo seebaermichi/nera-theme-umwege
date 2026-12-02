@@ -3,8 +3,8 @@
 // language's index, the only pages in any variant that load a script —
 // exactly plugin-search's, once, at the end of <body>. Without plugins they do
 // not exist.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { attr, countTags, elementByClass, page, pages, tags } from './helpers/html.js'
 import { ROOT } from './helpers/site.js'

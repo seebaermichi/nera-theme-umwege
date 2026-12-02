@@ -1,7 +1,7 @@
 // §S7 "Builds clean": `nera build` of the fixture exits 0, without a ⚠️ line,
 // without `Views folder not found`, with one `HTML created:` line per page that
 // has a layout. Every other build the tests make is held to the same log rules.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { SITE, frontmatter } from './helpers/site.js'
 import { listFiles } from './helpers/html.js'

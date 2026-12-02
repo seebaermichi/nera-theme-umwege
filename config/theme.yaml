@@ -2,7 +2,7 @@
 label: Umwege
 tokens:
     color:
-        bg: '#ffffff'
+        bg: '#fff'
         surface: '#f6ead4'
         text: '#17231f'
         muted: '#56635e'

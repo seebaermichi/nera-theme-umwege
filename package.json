@@ -3,30 +3,43 @@
     "version": "1.1.1",
     "description": "Nera blog theme for travel writers: trips with facts, a route and places — presentation only.",
     "type": "module",
-    "license": "MIT",
-    "author": "Michael Becker",
+    "exports": {
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "lint": "nera-stan",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "prepare": "husky"
+    },
+    "files": [
+        "views",
+        "assets",
+        "config",
+        "CHANGELOG.md"
+    ],
     "keywords": [
         "nera",
         "nera-theme"
     ],
-    "files": [
-        "views",
-        "assets",
-        "config"
-    ],
-    "exports": {
-        "./package.json": "./package.json"
+    "author": "Michael Becker",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/seebaermichi/nera-theme-umwege.git"
+    },
+    "bugs": {
+        "url": "https://github.com/seebaermichi/nera-theme-umwege/issues"
+    },
+    "homepage": "https://github.com/seebaermichi/nera-theme-umwege#readme",
+    "publishConfig": {
+        "access": "public"
     },
     "engines": {
         "node": ">=22.12.0"
     },
     "nera": {
         "generator": ">=4.15.0"
-    },
-    "scripts": {
-        "lint": "eslint .",
-        "test": "vitest",
-        "prepare": "husky"
     },
     "peerDependencies": {
         "@nera-static/plugin-images": "^1.0.3",
@@ -35,6 +48,21 @@
         "@nera-static/plugin-search": "^2.3.0",
         "@nera-static/plugin-social-media-links": "^2.3.0",
         "@nera-static/plugin-tags": "^3.4.1"
+    },
+    "devDependencies": {
+        "@nera-static/nera": "^1.31.0",
+        "@nera-static/plugin-feed": "^1.0.3",
+        "@nera-static/plugin-images": "^1.0.3",
+        "@nera-static/plugin-link-attributes": "^2.1.1",
+        "@nera-static/plugin-navigation": "^3.1.0",
+        "@nera-static/plugin-page-pagination": "^2.4.0",
+        "@nera-static/plugin-search": "^2.3.0",
+        "@nera-static/plugin-social-media-links": "^2.3.0",
+        "@nera-static/plugin-tags": "^3.4.1",
+        "@nera-static/stan": "^1.3.0",
+        "@nera-static/test-utils": "^1.1.0",
+        "husky": "^9.1.7",
+        "vitest": "^5.1.2"
     },
     "peerDependenciesMeta": {
         "@nera-static/plugin-images": {
@@ -56,29 +84,20 @@
             "optional": true
         }
     },
-    "devDependencies": {
-        "@nera-static/nera": "^1.28.0",
-        "@nera-static/plugin-feed": "^1.0.3",
-        "@nera-static/plugin-images": "^1.0.3",
-        "@nera-static/plugin-link-attributes": "^2.1.1",
-        "@nera-static/plugin-navigation": "^3.1.0",
-        "@nera-static/plugin-page-pagination": "^2.4.0",
-        "@nera-static/plugin-search": "^2.3.0",
-        "@nera-static/plugin-social-media-links": "^2.3.0",
-        "@nera-static/plugin-tags": "^3.4.1",
-        "eslint": "^10.12.0",
-        "husky": "^9.1.7",
-        "vitest": "^5.0.3"
-    },
-    "publishConfig": {
-        "access": "public"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/seebaermichi/nera-theme-umwege.git"
-    },
-    "bugs": {
-        "url": "https://github.com/seebaermichi/nera-theme-umwege/issues"
-    },
-    "homepage": "https://github.com/seebaermichi/nera-theme-umwege#readme"
+    "nera-stan": {
+        "ignores": [
+            "test/site/theme/views/vendor/",
+            "test/site/theme/assets/js/"
+        ],
+        "variants": {
+            ".github/workflows/test.yml": "image-cache",
+            ".github/workflows/publish.yml": "image-cache"
+        },
+        "skip": {
+            "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --umwege-*",
+            "nera/test-helpers": "temporary: a later commit moves the tests onto @nera-static/test-utils",
+            "@stylistic/max-len": "temporary: a later commit rewrites the long test lines",
+            "no-control-regex": "temporary: a later commit drops the ANSI stripping in test/build.test.js"
+        }
+    }
 }

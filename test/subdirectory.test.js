@@ -1,7 +1,7 @@
 // §S7 "Subdirectory deploy": with `base_path: /sub` every theme link and
 // stylesheet in the output starts with /sub/.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { attr, pages, tags } from './helpers/html.js'
 

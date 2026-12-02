@@ -1,8 +1,8 @@
 // §S7 "Plugin classes exist": every plugin class of §S4.5 is found in the
 // plugin package at its peer floor (the installed files are the npm tarball's).
 // Computed classes are matched by their source, as §S8 records.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { PLUGIN_CLASSES } from './helpers/contract.js'

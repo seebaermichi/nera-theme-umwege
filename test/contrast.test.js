@@ -1,11 +1,15 @@
 // §S15 "Contrast": the eight default pairs of §S2.7 and Umwege's added pairs
 // of §S13, computed from config/theme.yaml, each reach 4.5:1 (WCAG 2.2
 // relative luminance) and match the ratios §S13 records.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 
-const { color } = loadYaml(path.join(ROOT, 'config', 'theme.yaml')).tokens
+// The defaults are written in the short form where one exists (`#fff`);
+// the contrast helper reads `#rrggbb` only.
+const long = (hex) => hex.replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i, '#$1$1$2$2$3$3')
+const color = Object.fromEntries(Object.entries(loadYaml(path.join(ROOT, 'config', 'theme.yaml')).tokens.color)
+    .map(([name, value]) => [name, long(value)]))
 
 const luminance = (hex) => {
     const match = /^#([0-9a-f]{6})$/i.exec(hex)

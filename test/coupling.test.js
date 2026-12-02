@@ -1,7 +1,7 @@
 // §S7 "No unlisted plugin coupling": every class selector in theme.css is a
 // public class of §S4.6 / §S12 or a plugin class listed for Umwege.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { PLUGIN_CLASSES, PUBLIC_CLASSES } from './helpers/contract.js'

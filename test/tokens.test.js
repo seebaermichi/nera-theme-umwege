@@ -1,8 +1,8 @@
 // §S7 "Tokens": the defaults are emitted as --theme-* custom properties; a
 // site override changes only its token; a value with `}` is not emitted.
 // Also §S2.5: theme.css reads every token with the same default.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 import { page } from './helpers/html.js'
@@ -14,7 +14,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const declaration = (group, name, value) => new RegExp(`${escape(property(group, name))}:\\s*${escape(String(value))};`)
 const styleOf = (html) => (/<style>([\s\S]*?)<\/style>/.exec(html) || [])[1] || ''
 const tokens = Object.entries(config.tokens).flatMap(([group, values]) =>
-    Object.entries(values).map(([name, value]) => ({ group, name, value }))
+    Object.entries(values).map(([name, value]) => ({ group, name, value })),
 )
 
 describe('Tokens', () => {
