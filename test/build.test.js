@@ -28,7 +28,8 @@ describe('Builds clean', () => {
         for (const href of authored) expect(created, href).toContain(href)
         // ...and nothing written twice; the rest are plugin-tags' tag pages
         expect(new Set(created).size).toBe(created.length)
-        expect(created.filter((href) => !authored.includes(href)).every((href) => /^(\/de)?\/tags\//.test(href))).toBe(true)
+        const generated = created.filter((href) => !authored.includes(href))
+        expect(generated.every((href) => /^(\/de)?\/tags\//.test(href))).toBe(true)
         expect(listFiles(builds.default.public, ['.html']).length).toBe(created.length)
     })
 

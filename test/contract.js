@@ -200,7 +200,8 @@ export const WITHDRAWN_CLASSES = ['callout', 'duo', 'bw', 'post-nav', 'post-card
 // the featured series is not rendered (§S11.3).
 export const NOT_RENDERED = ['post-card__date', 'post-card__meta', 'home-hero__actions', 'home-series']
 
-export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...UMWEGE_CLASSES].filter((name) => !NOT_RENDERED.includes(name))
+export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...UMWEGE_CLASSES]
+    .filter((name) => !NOT_RENDERED.includes(name))
 
 // The plugins Umwege styles, with the peer floors (§S11.1).
 export const PLUGIN_CLASSES = {

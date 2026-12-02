@@ -7,6 +7,9 @@ import { PLUGINS, PLUGIN_CLASSES } from './contract.js'
 import { ROOT, SITE } from './variants.js'
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
+// under assets/ only the stylesheet, the fonts and their licences
+const ASSET_FILES = [/css\/theme\.css/, /fonts\/umwege\/[a-z0-9-]+\.woff2/, /fonts\/umwege\/OFL-[a-z0-9-]+\.txt/]
+const ASSET = new RegExp(`^assets/(${ASSET_FILES.map((file) => file.source).join('|')})$`)
 
 describe('Package', () => {
     it('npm pack lists only package.json, README.md, LICENSE, CHANGELOG.md and files under views/, assets/, config/', () => {
@@ -31,7 +34,7 @@ describe('Package', () => {
             expect(file.endsWith('.js')).toBe(false)
             // §S15: under assets/ only the stylesheet, the fonts and their licences
             if (file.startsWith('assets/')) {
-                expect(file).toMatch(/^assets\/(css\/theme\.css|fonts\/umwege\/[a-z0-9-]+\.woff2|fonts\/umwege\/OFL-[a-z0-9-]+\.txt)$/)
+                expect(file).toMatch(ASSET)
             }
         }
         for (const family of ['fraunces', 'dm-sans']) {

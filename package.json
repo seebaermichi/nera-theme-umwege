@@ -93,8 +93,7 @@
             ".github/workflows/publish.yml": "image-cache"
         },
         "skip": {
-            "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --umwege-*",
-            "@stylistic/max-len": "temporary: a later commit rewrites the long test lines"
+            "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --umwege-*"
         }
     }
 }

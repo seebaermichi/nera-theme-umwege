@@ -16,7 +16,7 @@ const withoutAllowedScript = (name, file, html) => (SEARCH_PAGES.includes(file) 
 
 describe('Every built page', () => {
     for (const name of ['default', 'overrides', 'noplugins', 'sub']) {
-        it(`${name}: has no <script> (but the search pages' one), one <h1>, one main#main and the skip link first`, () => {
+        it(`${name}: has no <script> (but the search pages' one), one <h1>, one main#main, the skip link first`, () => {
             for (const { file, html } of pages(builds[name].public)) {
                 expect(countTags(withoutAllowedScript(name, file, html), 'script'), file).toBe(0)
                 expect(countTags(html, 'h1'), file).toBe(1)

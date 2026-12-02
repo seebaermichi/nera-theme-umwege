@@ -52,14 +52,16 @@ describe('Starter fit: home', () => {
         const [pass] = sections(html, 'home-pass')
         expect(html).toContain('<section class="home-pass" aria-label="Latest post">')
         expect(pass).toMatch(/<p><span>Latest post<\/span><time datetime="2026-11-12">November 12, 2026<\/time><\/p>/)
-        expect(pass).toMatch(/<h2><a href="\/posts\/dolomites-without-a-car\.html">Nine days in the Dolomites without a car<\/a><\/h2>/)
+        expect(pass).toMatch(new RegExp(/<h2><a href="\/posts\/dolomites-without-a-car\.html">/.source
+            + /Nine days in the Dolomites without a car<\/a><\/h2>/.source))
         expect(stripTags(elementByClass(pass, 'dl', 'home-pass__facts'))).toBe('Duration 9 days Getting there Night train On foot 132 km Spent €780')
         expect(pass).toMatch(/<picture>[\s\S]*alt="A mountain village in the snow/)
-        expect(pass).toMatch(/<a class="button button--primary" href="\/posts\/dolomites-without-a-car\.html">Read more<\/a>/)
+        expect(pass).toMatch(new RegExp(/<a class="button button--primary" /.source
+            + /href="\/posts\/dolomites-without-a-car\.html">Read more<\/a>/.source))
     })
 
     for (const [lang, home, prefix] of [['en', 'index.html', '/posts/'], ['de', 'de/index.html', '/de/posts/']]) {
-        it(`${lang}: lists the next five posts after the pass's (home_posts: 5), newest first, the first as post-card--featured`, () => {
+        it(`${lang}: lists the five posts after the pass's (home_posts: 5), newest first, the first featured`, () => {
             const [list] = sections(page(pub, home), 'post-list')
             expect(cardHrefs(list)).toEqual([
                 'norwegian-coast-by-ferry',
@@ -86,9 +88,13 @@ describe('Starter fit: home', () => {
     it('gives a card its picture with the location chip, title, description and the first three facts', () => {
         const [list] = sections(html, 'post-list')
         const first = list.split('<li class="post-list__item">')[1]
-        expect(first).toMatch(/<div class="post-card__media">\s*<picture>[\s\S]*<img class="post-card__image"[^>]*alt="A small ferry crossing a fjord/)
-        expect(first).toMatch(/<span class="post-card__location"><svg [^>]*aria-hidden="true"[\s\S]*?<\/svg>Norway<\/span>\s*<\/div>/)
-        expect(first).toMatch(/<h3 class="post-card__title"><a class="post-card__link" href="\/posts\/norwegian-coast-by-ferry\.html">Nine ferries up the Norwegian coast<\/a><\/h3>/)
+        expect(first).toMatch(new RegExp(/<div class="post-card__media">\s*<picture>/.source
+            + /[\s\S]*<img class="post-card__image"[^>]*alt="A small ferry crossing a fjord/.source))
+        expect(first).toMatch(new RegExp(/<span class="post-card__location">/.source
+            + /<svg [^>]*aria-hidden="true"[\s\S]*?<\/svg>Norway<\/span>\s*<\/div>/.source))
+        expect(first).toMatch(new RegExp(/<h3 class="post-card__title">/.source
+            + /<a class="post-card__link" href="\/posts\/norwegian-coast-by-ferry\.html">/.source
+            + /Nine ferries up the Norwegian coast<\/a><\/h3>/.source))
         expect(first).toMatch(/<p class="post-card__excerpt">Bergen to Tromsø without one long-distance bus/)
         expect(stripTags(elementByClass(first, 'ul', 'post-card__facts'))).toBe('14 days Ferry €1,320')
         expect(first).not.toMatch(/<time/)
@@ -104,7 +110,8 @@ describe('Starter fit: home', () => {
 
     it('headings are t() keys: Recent posts with the more link All posts, Tags over the stamps', () => {
         const [list] = sections(html, 'post-list')
-        expect(list).toMatch(/^>\s*<h2 class="post-list__title">Recent posts<\/h2><a class="post-list__more" href="\/archive\.html">All posts<\/a>/)
+        expect(list).toMatch(new RegExp(/^>\s*<h2 class="post-list__title">Recent posts<\/h2>/.source
+            + /<a class="post-list__more" href="\/archive\.html">All posts<\/a>/.source))
         expect(html).toMatch(/<section>\s*<h2>Tags<\/h2>\s*<section class="tag-cloud">/)
     })
 
@@ -156,14 +163,18 @@ describe('Starter fit: post', () => {
         const header = elementByClass(html, 'header', 'post__header')
         expect(header).toMatch(/^\s*<p class="post__series">Series: Alps without a car · Part 3<\/p>/)
         expect(header).toMatch(/<p class="post__location"><svg [^>]*aria-hidden="true"[\s\S]*?<\/svg>Italy<\/p>/)
-        expect(header).toMatch(/<span class="post-author__mark" aria-hidden="true">LS<\/span><span class="post__author post-author__name">Lena Sommer<\/span>/)
+        expect(header).toMatch(new RegExp(/<span class="post-author__mark" aria-hidden="true">LS<\/span>/.source
+            + /<span class="post__author post-author__name">Lena Sommer<\/span>/.source))
         expect(header).toMatch(/Published <time class="post__date" datetime="2026-11-12">November 12, 2026<\/time>/)
         expect(header).toMatch(/Updated <time class="post__updated" datetime="2026-11-15">November 15, 2026<\/time>/)
-        expect(header).toMatch(/<h1 class="post__title">Nine days in the Dolomites without a car<\/h1>\s*<p class="post__lead">Everyone told me you need one\./)
+        expect(header).toMatch(new RegExp(/<h1 class="post__title">/.source
+            + /Nine days in the Dolomites without a car<\/h1>\s*<p class="post__lead">/.source
+            + /Everyone told me you need one\./.source))
     })
 
     it('renders the cover through post-media, eagerly, right after the header', () => {
-        expect(html).toMatch(/<\/header>\s*<div class="post__media">\s*<picture>[\s\S]*?<img class="post__image" [^>]*alt="A mountain village in the snow[^"]*"[^>]*loading="eager"/)
+        expect(html).toMatch(new RegExp(/<\/header>\s*<div class="post__media">\s*<picture>[\s\S]*?/.source
+            + /<img class="post__image" [^>]*alt="A mountain village in the snow[^"]*"[^>]*loading="eager"/.source))
     })
 
     it('renders no media element for a post without a picture', () => {
@@ -183,7 +194,8 @@ describe('Starter fit: post', () => {
 
     it('outputs the route as an ordered list, the paired pictures and the yellow box from content', () => {
         const body = elementByClass(html, 'div', 'post__body')
-        expect(body).toMatch(/<ol>\s*<li><strong>Day 1: Berlin to Bolzano<\/strong> Night train via Munich, 11 hours<\/li>/)
+        expect(body).toMatch(new RegExp(/<ol>\s*<li><strong>Day 1: Berlin to Bolzano<\/strong>/.source
+            + / Night train via Munich, 11 hours<\/li>/.source))
         expect(countTags(body.split('<ol>')[1].split('</ol>')[0], 'li')).toBe(5)
         expect(body).toMatch(/<p>\s*<picture>[\s\S]*?<\/picture>\s*<picture>[\s\S]*?<\/picture>\s*<\/p>/)
         expect(body).toMatch(/<blockquote>\s*<p><strong>Worth knowing<\/strong> The guest card/)
@@ -202,8 +214,10 @@ describe('Starter fit: post', () => {
         expect(series).toContain('<h2 class="post-series__title">Alps without a car</h2>')
         const items = series.split('<li ').slice(1)
         expect(items.length).toBe(3)
-        expect(items[0]).toMatch(/^class="post-series__item"><span>01<\/span><a href="\/posts\/south-tyrol-wrong-season\.html">/)
-        expect(items[1]).toMatch(/^class="post-series__item post-series__item--current"><span>02<\/span><a href="\/posts\/hut-to-hut-val-gardena\.html" aria-current="page">/)
+        expect(items[0]).toMatch(new RegExp(/^class="post-series__item"><span>01<\/span>/.source
+            + /<a href="\/posts\/south-tyrol-wrong-season\.html">/.source))
+        expect(items[1]).toMatch(new RegExp(/^class="post-series__item post-series__item--current"><span>/.source
+            + /02<\/span><a href="\/posts\/hut-to-hut-val-gardena\.html" aria-current="page">/.source))
         expect(page(pub, 'de/posts/hut-to-hut-val-gardena.html')).toContain('<p class="post__series">Serie: Alps without a car · Teil 2</p>')
     })
 
@@ -217,8 +231,10 @@ describe('Starter fit: post', () => {
     it('shows previous / next from plugin-page-pagination, with the older post first', () => {
         const pagination = elementByClass(page(pub, 'posts/jaipur-before-the-buses.html'), 'div', 'post__pagination')
         expect(pagination).toMatch(/<nav class="page-pagination" aria-label="Pagination">/)
-        expect(pagination).toMatch(/page-pagination__link--previous" href="\/posts\/djerba-in-february\.html">Djerba in February, alone on the beach</)
-        expect(pagination).toMatch(/page-pagination__link--next" href="\/posts\/erg-chebbi-before-the-sun\.html">Erg Chebbi before the sun</)
+        expect(pagination).toMatch(new RegExp(/page-pagination__link--previous" /.source
+            + /href="\/posts\/djerba-in-february\.html">Djerba in February, alone on the beach</.source))
+        expect(pagination).toMatch(new RegExp(/page-pagination__link--next" /.source
+            + /href="\/posts\/erg-chebbi-before-the-sun\.html">Erg Chebbi before the sun</.source))
     })
 
     it('links the feed through the feed-link seam', () => {
@@ -249,7 +265,8 @@ describe('Starter fit: archive, tag page, default page', () => {
         const [year] = sections(page(pub, 'archive.html'), 'post-archive__year')
         const row = year.split('<li class="post-archive__item">')[1]
         expect(row).toMatch(/^\s*<div>\s*<picture>[\s\S]*alt="A mountain village in the snow/)
-        expect(row).toMatch(/<p><a href="\/posts\/dolomites-without-a-car\.html">Nine days in the Dolomites without a car<\/a><span>Italy<\/span><\/p>/)
+        expect(row).toMatch(new RegExp(/<p><a href="\/posts\/dolomites-without-a-car\.html">/.source
+            + /Nine days in the Dolomites without a car<\/a><span>Italy<\/span><\/p>/.source))
         expect(row).toMatch(/<time datetime="2026-11-12">Nov 12<\/time>/)
         // a post without a picture gets no empty media element
         const plain = page(pub, 'archive.html').split('<li class="post-archive__item">').find((item) => item.includes('packing-list'))
@@ -283,7 +300,8 @@ describe('Starter fit: archive, tag page, default page', () => {
     it('renders a default page as header and body, nothing beside them', () => {
         const html = page(pub, 'about.html')
         const main = /<main[^>]*>([\s\S]*)<\/main>/.exec(html)[1]
-        expect(main).toMatch(/^\s*<header class="page__header">\s*<h1 class="page__title">Hello, I am Lena\.<\/h1>\s*<p class="page__lead">Bookseller from Freiburg/)
+        expect(main).toMatch(new RegExp(/^\s*<header class="page__header">\s*<h1 class="page__title">/.source
+            + /Hello, I am Lena\.<\/h1>\s*<p class="page__lead">Bookseller from Freiburg/.source))
         expect(main.replace(/<header class="page__header">[\s\S]*?<\/header>/, '')).toMatch(/^\s*<div class="page__body">[\s\S]*<\/div>\s*$/)
         expect(main).not.toMatch(/<aside/)
     })
