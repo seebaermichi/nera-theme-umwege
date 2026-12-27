@@ -454,7 +454,7 @@ The theme's public classes, safe to style in your `custom.css`:
 - lists: `post-list`, `post-list__title`, `post-list__items`, `post-list__item`, `post-list__more`, `post-card`, `post-card--featured`, `post-card__media`, `post-card__image`, `post-card__body`, `post-card__title`, `post-card__link`, `post-card__excerpt`, `post-card__location`, `post-card__facts`, `post-archive__year`, `post-archive__count`, `post-archive__list`, `post-archive__item`, `tag-page`
 - post: `post`, `post__header`, `post__series`, `post__title`, `post__lead`, `post__meta`, `post-author`, `post-author__mark`, `post-author__name`, `post__author`, `post__date`, `post__updated`, `post__location`, `post__media`, `post__image`, `post__body`, `post-facts`, `post-facts__item`, `post-facts__label`, `post-facts__value`, `post__footer`, `post__tags`, `post-series`, `post-series__title`, `post-series__list`, `post-series__item`, `post-series__item--current`, `post__pagination`
 
-The plugin classes the theme styles, all optional peer dependencies:
+The plugin classes the theme styles; the plugins in the table are optional peer dependencies:
 
 | plugin | peer range | classes |
 |---|---|---|
@@ -464,6 +464,8 @@ The plugin classes the theme styles, all optional peer dependencies:
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav` |
 | `@nera-static/plugin-search` | `^3.0.0` | `search__title`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` (see [Search](#search)) |
 | `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links` and its elements — only inside `.site-footer` |
+
+The theme also styles `nera-new-tab-hint` of `@nera-static/plugin-link-attributes` (3.2.0 or later), which is not a peer dependency: a site may keep an older version, whose links have no hint.
 
 ## What your site must do
 
