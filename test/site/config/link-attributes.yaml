@@ -4,3 +4,8 @@
 attributes:
   - target="_blank"
   - rel="noopener noreferrer"
+# Read out by screen readers at the end of every such link, in the page's
+# language; the theme then keeps its arrow out of the link's name.
+new_tab_hint:
+  en: "(opens in new tab)"
+  de: "(öffnet in neuem Tab)"

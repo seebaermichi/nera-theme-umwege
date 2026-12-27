@@ -330,6 +330,36 @@ describe('Starter fit: external links open in a new tab', () => {
         const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'theme.css'), 'utf-8')
         expect(css).toMatch(/a\[target='_blank'\]::after\s*\{[^}]*content: '\\00a0\\2197'/)
     })
+
+    it('says it in words in content links only (new_tab_hint), in the page\'s language', () => {
+        for (const [file, hint] of [['about.html', '(opens in new tab)'], ['de/ueber-mich.html', '(öffnet in neuem Tab)']]) {
+            const external = [...page(builds.default.public, file).matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)]
+                .filter(([, attrs]) => /^https?:/.test(attr(attrs, 'href')))
+            const isSocial = ([, attrs]) => /social-media-links__link/.test(attrs)
+            const content = external.filter((link) => !isSocial(link))
+            const social = external.filter(isSocial)
+            expect(content.length, file).toBeGreaterThan(0)
+            for (const [, , inner] of content) {
+                expect(inner.match(/<span class="nera-new-tab-hint"/g), file).toHaveLength(1)
+                expect(stripTags(inner).endsWith(` ${hint}`), file).toBe(true)
+            }
+            expect(social.length, file).toBeGreaterThan(0)
+            for (const [, , inner] of social) expect(inner, file).not.toContain('nera-new-tab-hint')
+        }
+    })
+
+    it('keeps the arrow out of the name of a link with the hint, and of no other link', () => {
+        const rules = [...fs.readFileSync(path.join(ROOT, 'assets', 'css', 'theme.css'), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '')
+            .matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, prelude, body]) => [prelude.trim(), body])
+        const every = rules.findIndex(([selector]) => selector === 'a[target=\'_blank\']::after')
+        const hinted = rules.findIndex(([selector]) => selector === 'a:has(> .nera-new-tab-hint)::after')
+        // same specificity, so the later rule wins
+        expect(hinted).toBeGreaterThan(every)
+        expect(rules[hinted][1]).toContain('content: \'\\00a0\\2197\' / \'\';')
+        // the empty alternative text appears nowhere else on the arrow
+        expect(rules.filter(([, body]) => /\\2197' \//.test(body))).toHaveLength(1)
+        expect(rules[every][1]).toContain('content: \'\\00a0\\2197\';')
+    })
 })
 
 describe('Starter fit: the cover on a phone (§S13; measured 350×263 at 390 px)', () => {

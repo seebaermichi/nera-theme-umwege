@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-umwege` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [2.0.1] - 2026-12-27
+
+### Fixed
+
+-   Screen readers no longer read out the arrow (`↗`) of a link that already says in words that it opens a new tab, that is, a link with the hidden `new_tab_hint` of `@nera-static/plugin-link-attributes` 3.2.0 or later. The arrow stays visible. Links without the hint, such as the footer's social media links, keep the arrow in their accessible name as before.
+
 ## [2.0.0] - 2026-12-02
 
 The theme on the conventions every Nera theme shares, and on the current majors of the plugins it styles. Its look, markup, public classes, tokens and `config/theme.yaml` keys are unchanged.

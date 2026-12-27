@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/theme-umwege",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Nera blog theme for travel writers: trips with facts, a route and places — presentation only.",
     "type": "module",
     "exports": {
@@ -53,7 +53,7 @@
         "@nera-static/nera": "^1.31.0",
         "@nera-static/plugin-feed": "^1.0.3",
         "@nera-static/plugin-images": "^1.0.3",
-        "@nera-static/plugin-link-attributes": "^3.0.0",
+        "@nera-static/plugin-link-attributes": "^3.2.0",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-page-pagination": "^2.4.0",
         "@nera-static/plugin-search": "^3.0.0",

@@ -180,7 +180,12 @@ npx nera-link-attributes     # writes config/link-attributes.yaml
 attributes:
     - target="_blank"
     - rel="noopener noreferrer"
+new_tab_hint:
+    en: "(opens in new tab)"
+    de: "(öffnet in neuem Tab)"
 ```
+
+The arrow alone is a weak notice for screen readers. With `new_tab_hint` (plugin-link-attributes 3.2.0 or later) every such link in page content also says so in words, hidden from view and in the page's language, and the theme then keeps the arrow out of the link's accessible name.
 
 ```yaml
 # config/social-media-links.yaml — the footer's social links too
