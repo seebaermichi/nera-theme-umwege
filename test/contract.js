@@ -234,7 +234,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-images': {
-        range: '^1.0.3',
+        range: '^1.1.1',
         classes: ['nera-image', 'nera-image__caption'],
     },
     '@nera-static/plugin-navigation': {
